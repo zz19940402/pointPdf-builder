@@ -152,6 +152,23 @@ LICENSE             许可证
 
 新增模板建议按 `tplN.*` 命名（tpl13 的 `resume.css` / `render.js` 是历史特例）。改完 `02_源码/` 下的可编辑工程后，如需随 bundle 生效，记得同步一份到 `02_源码/templates/`。
 
+## 发版检查清单
+
+每次推新版本前，按顺序核对：
+
+1. **同步冻结副本**：`02_源码/` 改完后，把模板与 `shared/` 同步到 `02_源码/templates/`，保证两套逐文件一致。
+2. **升版本号**：修改 `package.json` 的 `version`，遵循语义化版本：
+   - 修复问题 → 末位 `patch`（`1.0.0 → 1.0.1`）
+   - 新增功能 → 中位 `minor`（`1.0.0 → 1.1.0`）
+   - 不兼容改动 → 首位 `major`（`1.0.0 → 2.0.0`）
+3. **本地构建回归**：五套模板都能出独立 HTML（`node 02_源码/scripts/build-resume.mjs --data 02_源码/scripts/sample-resume.json --template <tpl> --out <out>.html`），产物含内容、CSS 内联、无残留脚本。
+4. **打包核对**：`npm pack --dry-run` 清单不含 `.idea/`、`04_留档/`、临时截图等杂项。
+5. **提交推送**：commit 后 push 到 `main`；git 源插件跟随仓库最新 commit。
+6. **市场收录**：GitHub 仓库 Topic 保留 `dsh-plugin`，采集器每日扫描重新索引。
+7. **安装验证**：重装一次确认插件正常加载（`dsh plugin --profile <name> add github:zz19940402/pointPdf-builder`），重启 dsh 生效。
+
+> 说明：本插件为 git 源，不发 npm 包；安装方更新以重新 `add` 覆盖安装、拉取最新 commit 为准，版本号用于市场页面展示与区分。
+
 ## License
 
 [MIT](LICENSE)
