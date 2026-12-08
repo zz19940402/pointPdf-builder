@@ -1,17 +1,32 @@
+<div align="center">
+
 # pointPdf-builder
 
-## DSH skill bundle
+**纯静态中文简历（PDF）生成器** · 左侧表单编辑、右侧 A4 实时预览、浏览器打印存为 PDF
 
-This repository is also a DeepSeek Harness skill bundle (`pointpdf-dsh`). Install it with:
+`零依赖 · 无框架 · 无后端`  `5 套 A4 模板`  `MIT License`
 
 ```sh
 dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 ```
 
-Then ask the agent for a resume and it will use the bundled `pointpdf` skill and the `templates/` snapshot to render a standalone HTML resume from JSON. See [skills/pointpdf/SKILL.md](skills/pointpdf/SKILL.md) for the data contract and templates. The five live templates under `tpl0/` ... `tpl13/` and `shared/` are the original editable project; `templates/` is the bundle's frozen copy used by the skill's build script.
+</div>
 
 ---
-一个**纯静态**的中文简历（PDF）生成器：左侧表单编辑、右侧 A4 实时预览、浏览器打印输出 PDF。无框架、无构建步骤、无后端、零依赖。
+
+## 界面预览
+
+| 编辑工作台（左表单 · 右实时预览） | A4 简历成品（打印 / 存 PDF） |
+| :---: | :---: |
+| ![编辑工作台](00_素材/preview-workbench.png) | ![简历成品](00_素材/preview-resume.png) |
+
+---
+
+## 这是什么
+
+一个**无框架、无构建步骤、无后端、零依赖**的静态简历工具：在网页表单里填写经历，右侧 A4 纸面即时渲染，填完用浏览器「打印 / 另存为 PDF」即可得到一份排版整齐的简历。
+
+同时它也是一个 DeepSeek Harness 技能包（`pointpdf-dsh`），可由 agent 直接把 JSON 简历数据渲染成独立 HTML。
 
 ## 特性
 
@@ -22,19 +37,56 @@ Then ask the agent for a resume and it will use the bundled `pointpdf` skill and
 - **打印保真**：`print-color-adjust: exact` 通配，深色侧栏打印不丢底色
 - **学信网验证标识**：可选填验证号与链接，生成可核对的验证区块
 
-## 快速开始
+## 模板一览
 
-无需安装任何东西：
+| ID | 风格 | 适用 |
+| --- | --- | --- |
+| `tpl0` | 单栏极简 | 简洁通用 |
+| `tpl1` | 灰白单栏，三列元信息格 | 传统正式 |
+| `tpl4` | 深色侧栏 | 沉稳专业 |
+| `tpl11` | 横幅分区 | 现代分区 |
+| `tpl13` | 青绿左栏（渲染器最完整） | **默认推荐** |
+
+## 如何使用
+
+### 方式一：浏览器直接打开（最快）
+
+1. 进入 `02_源码/` 目录，任选一个模板文件夹（如 `tpl13`）。
+2. 双击打开其中的 `index.html`，浏览器即进入编辑界面。
+3. 在左侧表单填写基本信息、求职意向、教育 / 工作 / 项目经历、技能、证书等。
+4. 右侧 A4 纸面实时预览；可点「示例数据」查看填充效果，或「导入」载入已备份的 JSON。
+5. 填完点右上角「**打印 / 存为 PDF**」，在打印对话框里选 A4、边距 0、开启**背景图形**，即可导出 PDF。
+
+### 方式二：起一个静态服务（推荐）
+
+`localStorage` 按源隔离，用本地服务打开能避免部分浏览器对 `file://` 的限制：
 
 ```bash
-# 方式一：直接双击任意模板的 index.html
-# 方式二：起一个静态服务（推荐，localStorage 按源隔离）
+# 在项目根目录执行
 npx serve .
 # 或
 python -m http.server 8080
 ```
 
-然后浏览器打开 `tpl0/index.html` … `tpl13/index.html` 任选模板，填完点「打印 / 存为 PDF」即可。
+然后浏览器访问对应模板，例如 `http://localhost:8080/02_源码/tpl13/index.html`。
+
+### 方式三：作为 DSH 技能包安装
+
+```sh
+dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
+```
+
+安装后让 agent 生成简历即可：技能会读取打包在 `02_源码/templates/` 里的冻结模板，把 JSON 数据渲染成独立 HTML。数据协议见 [02_源码/skills/pointpdf/SKILL.md](02_源码/skills/pointpdf/SKILL.md)。
+
+### 命令行构建（从 JSON 生成独立 HTML）
+
+```bash
+node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --out resume.html
+```
+
+- `--template` 可选，默认 `tpl13`
+- 示例数据：`02_源码/scripts/sample-resume.json`
+- 产物为内联 CSS、无编辑界面的干净 HTML，浏览器打开 Ctrl+P 即可打印
 
 ## 数据协议
 
@@ -56,15 +108,39 @@ python -m http.server 8080
 
 ## 目录结构
 
+### 标准分层目录
+
 ```
-tplN/index.html        模板入口（编辑表单 + 预览容器）
-tplN/tplN.css          简历纸样式（tpl13 为 resume.css，历史遗留）
-tplN/tplN.render.js    state → HTML 渲染器（tpl13 为 render.js）
-shared/common.css      编辑区样式（变量化，5 模板共用）
-shared/common.js       渲染工具 + toast/confirmBox
-shared/data.js         数据层（localStorage，预留后端桥）
-shared/app.js          控制器（表单 ↔ state ↔ 预览）
+00_素材/        原始素材（头像、图标、配图、参考资料等）
+01_设计稿/      设计稿、配色/版式批注等中间稿
+02_源码/        工程与打包运行时资产
+  tplN/index.html        模板入口（编辑表单 + 预览容器）
+  tplN/tplN.css          简历纸样式（tpl13 为 resume.css，历史遗留）
+  tplN/tplN.render.js    state → HTML 渲染器（tpl13 为 render.js）
+  shared/                5 模板共用的编辑区脚本与样式
+  skills/pointpdf/       技能定义 SKILL.md
+  scripts/               构建脚本 build-resume.mjs + 示例数据
+  templates/              打包用冻结副本（构建脚本读取，勿手工改）
+  locale/                 多语言文案
+  docs/                  补充文档
+  assets/icon.svg        市场/卡片图标
+  SUBMISSION.yml         市场收录条目描述
+03_上线产物/    构建生成的可分发 HTML / PDF 等产物
+04_留档/        历史版本快照与一次性上线备忘（改动前归档，不再维护）
 ```
+
+### 保留在仓库根的必备包清单
+
+```
+README.md           项目说明（唯一留在根的文档）
+package.json        包身份、exports、files 清单（DSH/npm 锚点，不可挪）
+index.js            包入口（空导出占位）
+cordis.patch.yml    DSH 文件系统技能提供者配置（不可挪）
+LICENSE             许可证
+.gitattributes / .gitignore   git 元数据
+```
+
+> 说明：`02_源码/` 下 `tpl*/shared` 是可编辑的原始工程；`templates/` 是随 bundle 发布的冻结副本，构建脚本只读取后者。两套内容当前逐文件一致。
 
 ## 已知限制
 
@@ -74,7 +150,7 @@ shared/app.js          控制器（表单 ↔ state ↔ 预览）
 
 ## 开发
 
-新增模板建议按 `tplN.*` 命名（tpl13 的 `resume.css`/`render.js` 是历史特例）。
+新增模板建议按 `tplN.*` 命名（tpl13 的 `resume.css` / `render.js` 是历史特例）。改完 `02_源码/` 下的可编辑工程后，如需随 bundle 生效，记得同步一份到 `02_源码/templates/`。
 
 ## License
 

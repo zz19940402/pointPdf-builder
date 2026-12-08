@@ -7,4 +7,4 @@
       config:
         providerName: pointpdf-plugin
         includeDefaultRoots: true
-        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('pointpdf-dsh/package.json')), 'skills')
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('pointpdf-dsh/package.json')), '02_源码', 'skills')

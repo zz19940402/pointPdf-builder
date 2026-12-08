@@ -1,27 +1,31 @@
 {
   "name": "pointpdf-dsh",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "description": "DeepSeek Harness skill bundle for pointPdf-builder, a dependency-free static Chinese resume generator with five A4 templates.",
+  "license": "MIT",
   "main": "./index.js",
+  "icon": "./02_源码/assets/icon.svg",
+  "homepage": "https://github.com/zz19940402/pointPdf-builder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zz19940402/pointPdf-builder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zz19940402/pointPdf-builder/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./locale/*.json": "./02_源码/locale/*.json",
+    "./icon": "./02_源码/assets/icon.svg"
   },
   "files": [
     "index.js",
     "cordis.patch.yml",
-    "SKILL.md",
-    "skills",
-    "scripts",
-    "templates",
-    "shared",
-    "locale/*.json",
-    "docs",
-    "icon.svg",
+    "02_源码",
+    "00_素材",
     "README.md",
     "LICENSE"
   ],
