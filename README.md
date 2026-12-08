@@ -1,10 +1,12 @@
 <div align="center">
 
-# pointPdf-builder
+# 中文简历 PDF 生成器
 
-**纯静态中文简历（PDF）生成器** · 左侧表单编辑、右侧 A4 实时预览、浏览器打印存为 PDF
+**pointPdf-builder** · 5 套 A4 模板 · 对话框 `/pp` 一键生成 · 网页表单填写 · 浏览器打印存 PDF
 
-`零依赖 · 无框架 · 无后端`  `5 套 A4 模板`  `MIT License`
+`零依赖 · 无框架 · 无后端`  `电脑 / 手机可用`  `MIT License`
+
+在 DSH 对话框输入 `/pp` 并跟上岗位信息，或说「打开网页我自己填」进入本地表单；左侧填写经历，右侧 A4 纸面实时预览，填完用浏览器「打印 / 另存为 PDF」即可导出排版整齐的简历。内置 5 套模板，电脑与手机浏览器均可使用，数据不上传、只存本机。
 
 ```sh
 dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
@@ -21,6 +23,15 @@ dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 | <img src="00_素材/preview-workbench.png" alt="编辑工作台" width="480"> | <img src="00_素材/preview-resume.png" alt="简历成品" width="340"> |
 
 ---
+
+## 快速开始
+
+| 场景 | 命令 / 操作 |
+| --- | --- |
+| 安装插件 | `dsh plugin --profile <name> add github:zz19940402/pointPdf-builder` |
+| 对话生成简历 | `/pp 李明，应聘前端工程师，用青绿侧栏模板` |
+| 网页表单填写 | 说一句「打开网页我自己填」，自动打开本地浏览器 |
+| 本地服务（手动） | `node 02_源码/scripts/serve.mjs` |
 
 ## 这是什么
 
@@ -140,7 +151,7 @@ node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --ou
   templates/              打包用冻结副本（构建脚本读取，勿手工改）
   locale/                 多语言文案
   docs/                  补充文档
-  assets/icon.svg        市场/卡片图标
+  assets/icon.png        市场/卡片位图图标（icon.svg 为矢量源文件）
   SUBMISSION.yml         市场收录条目描述
 ```
 
@@ -158,6 +169,7 @@ cordis.patch.yml    DSH 技能注入配置；bundle patch 锚点，内部靠 pac
 LICENSE             开源许可证，GitHub / 市场在根目录读取展示
 .gitignore          git 忽略规则（根目录生效）
 .gitattributes      git 换行 / 文本类型配置（根目录生效）
+screenshots.json    市场详情页截图清单（相对路径，1-8 张，规范要求放在包根）
 ```
 
 > 能收拢进 `02_源码/` 的运行时代码、模板、样式、素材均已收拢；根目录剩余的全是平台约定的必需锚点。

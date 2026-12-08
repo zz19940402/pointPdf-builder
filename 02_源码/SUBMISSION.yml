@@ -1,8 +1,8 @@
 url: https://github.com/zz19940402/pointPdf-builder
 name: zz19940402/pointPdf-builder
 category: skill
-icon: https://raw.githubusercontent.com/zz19940402/pointPdf-builder/main/02_%E6%BA%90%E7%A0%81/assets/icon.svg
+icon: https://raw.githubusercontent.com/zz19940402/pointPdf-builder/main/02_%E6%BA%90%E7%A0%81/assets/icon.png
 homepage: https://github.com/zz19940402/pointPdf-builder#readme
 description:
-  en: 'DSH skill that renders a JSON resume into a standalone print-ready HTML file using five bundled A4 templates, with inlined CSS and no editor UI; the user prints to PDF from the browser.'
-  zh: 'DSH 简历技能：把 JSON 简历数据用内置的 5 套 A4 模板渲染成独立可打印的 HTML（CSS 内联、无编辑界面），浏览器打印即可存为 PDF。'
+  en: 'Chinese resume/CV builder with 5 bundled A4 templates. After install, type /pp with your job details, or open the local web form to fill in; preview live and print to PDF in the browser. Desktop and mobile supported.'
+  zh: '中文简历生成器，内置 5 套 A4 模板。装好后在对话框输入 /pp 并跟上岗位信息，或说「打开网页我自己填」进入本地表单逐项填写；右侧实时预览，浏览器打印即可存为 PDF，电脑与手机都能用。'

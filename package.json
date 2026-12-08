@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "DeepSeek Harness skill bundle for pointPdf-builder, a dependency-free static Chinese resume generator with five A4 templates.",
+  "description": "中文简历生成器：5 套 A4 模板，输入 /pp 或打开本地网页填表，浏览器打印存为 PDF。Chinese resume/CV builder with 5 A4 templates; type /pp or fill in the local web form, print to PDF in the browser.",
   "license": "MIT",
   "main": "./index.js",
   "scripts": {
     "start": "node 02_源码/scripts/serve.mjs"
   },
-  "icon": "./02_源码/assets/icon.svg",
+  "icon": "./02_源码/assets/icon.png",
   "homepage": "https://github.com/zz19940402/pointPdf-builder#readme",
   "repository": {
     "type": "git",
@@ -22,13 +22,14 @@
     ".": "./index.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./02_源码/locale/*.json",
-    "./icon": "./02_源码/assets/icon.svg"
+    "./icon": "./02_源码/assets/icon.png"
   },
   "files": [
     "index.js",
     "cordis.patch.yml",
     "02_源码",
     "00_素材",
+    "screenshots.json",
     "README.md",
     "LICENSE"
   ],
@@ -40,6 +41,13 @@
     "skill"
   ],
   "dsh": {
+    "plugin": {
+      "displayName": "中文简历 PDF 生成器",
+      "summary": {
+        "en": "Chinese resume / CV builder with 5 bundled A4 templates. After install, type /pp with your job details, or say to open the local web form; preview live and print to PDF in the browser. Desktop and mobile supported.",
+        "zh-CN": "填写个人信息生成 A4 中文简历，内置 5 套模板。装好后在对话框输入 /pp 并跟上岗位信息，或说「打开网页我自己填」进入本地表单；右侧实时预览，浏览器打印即可存为 PDF，电脑与手机都能用。"
+      }
+    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
