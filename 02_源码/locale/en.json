@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PointPdf resume builder",
-    "description": "Adds a skill that turns a JSON resume into a standalone, print-ready HTML file using five bundled A4 templates (minimal, gray, dark sidebar, banner, teal sidebar). It inlines the template CSS and strips the editor UI; the user prints to PDF from the browser. No data leaves the machine."
+    "description": "Chinese resume/CV builder: type /pp with your job details, or open the local web form to fill in; preview live on an A4 page and print to PDF in the browser. 5 bundled A4 templates, desktop and mobile, no data leaves the machine."
   }
 }

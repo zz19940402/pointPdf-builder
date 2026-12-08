@@ -1,28 +1,16 @@
-<div align="center">
+# 中文简历 PDF 生成器 · pointPdf-builder
 
-# 中文简历 PDF 生成器
+一个 DeepSeek Harness（DSH）简历生成技能：在对话框输入 `/pp` 并跟上岗位信息，或说「打开网页我自己填」进入本地表单，左侧填写经历、右侧 A4 纸面实时预览，填完用浏览器打印即可存为 PDF。内置 5 套 A4 模板，电脑与手机浏览器都能用，数据不上传、只存本机。
 
-**pointPdf-builder** · 5 套 A4 模板 · 对话框 `/pp` 一键生成 · 网页表单填写 · 浏览器打印存 PDF
-
-`零依赖 · 无框架 · 无后端`  `电脑 / 手机可用`  `MIT License`
-
-在 DSH 对话框输入 `/pp` 并跟上岗位信息，或说「打开网页我自己填」进入本地表单；左侧填写经历，右侧 A4 纸面实时预览，填完用浏览器「打印 / 另存为 PDF」即可导出排版整齐的简历。内置 5 套模板，电脑与手机浏览器均可使用，数据不上传、只存本机。
+**分类**：技能 · 简历　**关键词**：`pp` `resume` `pdf` `dsh-plugin`　**许可证**：MIT
 
 ```sh
 dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 ```
 
-</div>
+![编辑工作台：左表单 · 右实时预览](./00_素材/preview-workbench.png)
 
----
-
-## 界面预览
-
-| 编辑工作台（左表单 · 右实时预览） | A4 简历成品（打印 / 存 PDF） |
-| :---: | :---: |
-| <img src="00_素材/preview-workbench.png" alt="编辑工作台" width="480"> | <img src="00_素材/preview-resume.png" alt="简历成品" width="340"> |
-
----
+![A4 简历成品：浏览器打印存为 PDF](./00_素材/preview-resume.png)
 
 ## 快速开始
 

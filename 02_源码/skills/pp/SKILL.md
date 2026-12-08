@@ -1,6 +1,6 @@
 ---
 name: pp
-description: 填写个人信息生成 A4 中文简历，5 套模板可选，浏览器打印导出 PDF。用法：/pp 姓名+应聘岗位+模板偏好（tpl0/tpl1/tpl4/tpl11/tpl13，默认 tpl13）；也可起本地网页表单自己填，或直接用自然语言描述需求。
+description: 填写个人信息生成 A4 中文简历，5 套模板可选，浏览器打印导出 PDF。用法：/pp 姓名+应聘岗位+模板偏好（tpl0/tpl1/tpl4/tpl11/tpl13，默认 tpl13）；也可说「打开网页我自己填」起本地表单，或直接用自然语言描述需求。
 whenToUse: 当用户要做简历、求职 CV、履历表，或导出简历 HTML / PDF、填写简历模板时使用。
 disable-model-invocation: false
 user-invocable: true
