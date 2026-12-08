@@ -6,6 +6,9 @@
   "description": "DeepSeek Harness skill bundle for pointPdf-builder, a dependency-free static Chinese resume generator with five A4 templates.",
   "license": "MIT",
   "main": "./index.js",
+  "scripts": {
+    "start": "node 02_源码/scripts/serve.mjs"
+  },
   "icon": "./02_源码/assets/icon.svg",
   "homepage": "https://github.com/zz19940402/pointPdf-builder#readme",
   "repository": {

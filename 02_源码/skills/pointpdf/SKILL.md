@@ -61,6 +61,17 @@ node $script --data resume.json --template tpl13 --out resume.html
 
 The script uses the project's own renderers through a `vm` context, so the static HTML matches the live preview exactly. It inlines both stylesheets, fills the preview container, and strips scripts and the editor UI from the output.
 
+## Local web entry
+
+When the user would rather fill in a form in the browser than describe the resume in chat, start the bundled **zero-dependency** static server (no third-party install). Resolve the scripts dir the same way as the build script above, then run:
+
+```powershell
+node $scriptDir/serve.mjs          # default port 8088, listens on 0.0.0.0
+node $scriptDir/serve.mjs --port 9000
+```
+
+The server prints two URLs: a `127.0.0.1` address for the computer and a LAN address for the phone. The phone joins the **same WiFi** and opens the LAN URL to edit, preview, and export. The page is responsive for desktop and mobile; print still outputs a clean A4 page. The served root is the frozen `templates/` snapshot.
+
 ## Output
 
 Write the generated HTML into the user's working directory (or a path they name). Tell them:

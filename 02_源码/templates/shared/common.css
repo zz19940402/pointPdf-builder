@@ -148,11 +148,36 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:var(--n-7);
 .resume-page { font-variant-numeric: tabular-nums; }
 
 /* ---------- 移动端 ---------- */
-@media (max-width:720px) {
-  .layout { flex-direction:column; }
-  .form-panel { flex:none; width:100%; max-height:none; }
-  .btn, .btn-mini { min-height:44px; padding:10px 16px; font-size:var(--fs-body); }
-  .btn-mini::after { inset:0; }  /* 尺寸已达标，不再扩展 */
+@media screen and (max-width:720px) {
+  body { overflow-x: hidden; }
+
+  /* 工具栏：品牌独占一行，按钮均分换行，不被右边缘切断 */
+  .toolbar { flex-wrap: wrap; gap: 8px; padding: 9px 12px; }
+  .brand { width: 100%; margin-right: 0; }
+  .btn { flex: 1 1 auto; min-width: 0; }
+
+  .layout { flex-direction: column; gap: 16px; padding: 12px; }
+  .form-panel { flex: none; width: 100%; max-height: none; padding: 16px; }
+  .btn, .btn-mini { min-height: 44px; padding: 10px 16px; font-size: var(--fs-body); }
+  .btn-mini::after { inset: 0; }  /* 尺寸已达标，不再扩展 */
+
+  /* 防 iOS 聚焦输入框时自动放大页面 */
+  .fld input[type=text], .fld textarea { font-size: 16px; }
+
+  /* 简历纸：不横向溢出，统一收窄内边距 */
+  .resume-page { max-width: 100%; flex-wrap: wrap; padding: 16px 14px; }
+
+  /* 侧栏两栏模板：窄屏改为上下堆叠（覆盖原 flex:0 0 3x% 的 basis） */
+  .side, .r4-side { flex: 0 0 100% !important; width: 100% !important; padding: 16px 14px; }
+  .main, .r4-main { flex: 1 1 100% !important; width: 100% !important; padding: 16px 14px; }
+
+  /* 信息行窄屏纵向堆叠：标题一行、日期一行，避免右侧日期被边缘切掉 */
+  .r0-ih, .r1-ih, .r4-ih, .r11-ih, .tl-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .tl-meta, .r0-m, .r1-m, .r11-m, .r4-m { white-space: normal; }
+
+  /* 顶部联系行：窄屏弹性换行，避免城市/性别被挤出屏幕 */
+  .r0-contact, .r1-contact, .r11-ct { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .r0-contact span, .r1-contact span, .r11-ct span { margin-right: 0; }
 }
 
 /* ---------- 打印 ---------- */

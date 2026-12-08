@@ -35,6 +35,7 @@ dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 - **本地保存**：数据存 `localStorage`，防抖 + 脏检查写入
 - **JSON 导入导出**：简历数据可备份、可迁移
 - **打印保真**：`print-color-adjust: exact` 通配，深色侧栏打印不丢底色
+- **两端适配**：电脑 Web 端与手机浏览器均可填表预览；窄屏自动堆叠排版，打印仍按 A4 原样输出
 - **学信网验证标识**：可选填验证号与链接，生成可核对的验证区块
 
 ## 模板一览
@@ -57,18 +58,21 @@ dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 4. 右侧 A4 纸面实时预览；可点「示例数据」查看填充效果，或「导入」载入已备份的 JSON。
 5. 填完点右上角「**打印 / 存为 PDF**」，在打印对话框里选 A4、边距 0、开启**背景图形**，即可导出 PDF。
 
-### 方式二：起一个静态服务（推荐）
+### 方式二：起本地服务，电脑 / 手机都能填表（推荐）
 
-`localStorage` 按源隔离，用本地服务打开能避免部分浏览器对 `file://` 的限制：
+内置一个零依赖的 Node 静态服务（无需安装任何第三方包）。在项目根目录执行：
 
 ```bash
-# 在项目根目录执行
-npx serve .
-# 或
-python -m http.server 8080
+node 02_源码/scripts/serve.mjs
+# 可选：指定端口  node 02_源码/scripts/serve.mjs --port 9000
 ```
 
-然后浏览器访问对应模板，例如 `http://localhost:8080/02_源码/tpl13/index.html`。
+启动后终端会打印两个入口：
+
+- **电脑访问**：`http://127.0.0.1:8088/`
+- **手机访问**：`http://<电脑局域网IP>:8088/`（手机与电脑连**同一 WiFi**）
+
+打开首页即可选择 5 套模板，手机浏览器同样可填表、实时预览、导出。`localStorage` 按源隔离，用本地服务打开也能避免部分浏览器对 `file://` 的限制。
 
 ### 方式三：作为 DSH 技能包安装
 
@@ -112,22 +116,21 @@ node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --ou
 
 ```
 00_素材/        原始素材（头像、图标、配图、参考资料等）
-01_设计稿/      设计稿、配色/版式批注等中间稿
 02_源码/        工程与打包运行时资产
   tplN/index.html        模板入口（编辑表单 + 预览容器）
   tplN/tplN.css          简历纸样式（tpl13 为 resume.css，历史遗留）
   tplN/tplN.render.js    state → HTML 渲染器（tpl13 为 render.js）
   shared/                5 模板共用的编辑区脚本与样式
   skills/pointpdf/       技能定义 SKILL.md
-  scripts/               构建脚本 build-resume.mjs + 示例数据
+  scripts/               构建脚本 build-resume.mjs、本地服务 serve.mjs、示例数据
   templates/              打包用冻结副本（构建脚本读取，勿手工改）
   locale/                 多语言文案
   docs/                  补充文档
   assets/icon.svg        市场/卡片图标
   SUBMISSION.yml         市场收录条目描述
-03_上线产物/    构建生成的可分发 HTML / PDF 等产物
-04_留档/        历史版本快照与上线备忘（本地留档，已 gitignore，不随仓库/打包发布）
 ```
+
+> 本地另有 `04_留档/`（历史版本快照，已 gitignore，不随仓库/打包发布），不进线上目录。
 
 ### 保留在仓库根的必备包清单
 
