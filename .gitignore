@@ -6,3 +6,6 @@ Thumbs.db
 _selftest/
 edge-profile*/
 *.log
+
+# 历史版本快照（本地留档，不随仓库发布）
+04_留档/
