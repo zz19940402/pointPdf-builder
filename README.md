@@ -126,7 +126,7 @@ node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --ou
   assets/icon.svg        市场/卡片图标
   SUBMISSION.yml         市场收录条目描述
 03_上线产物/    构建生成的可分发 HTML / PDF 等产物
-04_留档/        历史版本快照与一次性上线备忘（改动前归档，不再维护）
+04_留档/        历史版本快照与上线备忘（本地留档，已 gitignore，不随仓库/打包发布）
 ```
 
 ### 保留在仓库根的必备包清单
