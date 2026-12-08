@@ -18,7 +18,7 @@ dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 
 | 编辑工作台（左表单 · 右实时预览） | A4 简历成品（打印 / 存 PDF） |
 | :---: | :---: |
-| ![编辑工作台](00_素材/preview-workbench.png) | ![简历成品](00_素材/preview-resume.png) |
+| <img src="00_素材/preview-workbench.png" alt="编辑工作台" width="480"> | <img src="00_素材/preview-resume.png" alt="简历成品" width="340"> |
 
 ---
 
