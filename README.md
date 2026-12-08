@@ -65,14 +65,15 @@ dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 ```bash
 node 02_源码/scripts/serve.mjs
 # 可选：指定端口  node 02_源码/scripts/serve.mjs --port 9000
+# 可选：不自动打开浏览器（远程服务器 / 容器场景）  node 02_源码/scripts/serve.mjs --no-open
 ```
 
-启动后终端会打印两个入口：
+启动后会**自动在默认浏览器打开电脑端页面**；终端同时打印两个入口：
 
 - **电脑访问**：`http://127.0.0.1:8088/`
 - **手机访问**：`http://<电脑局域网IP>:8088/`（手机与电脑连**同一 WiFi**）
 
-打开首页即可选择 5 套模板，手机浏览器同样可填表、实时预览、导出。`localStorage` 按源隔离，用本地服务打开也能避免部分浏览器对 `file://` 的限制。
+打开首页即可选择 5 套模板，手机浏览器同样可填表、实时预览、导出。`localStorage` 按源隔离，用本地服务打开也能避免部分浏览器对 `file://` 的限制。若服务跑在远程主机或容器里、弹不出浏览器，手动复制终端里的电脑访问地址即可。
 
 ### 方式三：作为 DSH 技能包安装
 
@@ -80,7 +81,7 @@ node 02_源码/scripts/serve.mjs
 dsh plugin --profile <name> add github:zz19940402/pointPdf-builder
 ```
 
-安装后让 agent 生成简历即可：技能会读取打包在 `02_源码/templates/` 里的冻结模板，把 JSON 数据渲染成独立 HTML。数据协议见 [02_源码/skills/pointpdf/SKILL.md](02_源码/skills/pointpdf/SKILL.md)。
+安装后在 DSH 对话框打 `/` 即可看到命令 **`/pp`**（pointPdf 缩写，说明：填写个人信息生成 A4 中文简历，5 套模板可选），点选或直接输入 `/pp` 触发；命令后空格跟上需求即可，例如 `/pp 李明，应聘前端工程师，用青绿侧栏模板`。也可以直接用自然语言描述需求，agent 会自动匹配。技能读取打包在 `02_源码/templates/` 里的冻结模板，把 JSON 数据渲染成独立 HTML。数据协议见 [02_源码/skills/pp/SKILL.md](02_源码/skills/pp/SKILL.md)。
 
 ### 命令行构建（从 JSON 生成独立 HTML）
 
@@ -121,7 +122,7 @@ node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --ou
   tplN/tplN.css          简历纸样式（tpl13 为 resume.css，历史遗留）
   tplN/tplN.render.js    state → HTML 渲染器（tpl13 为 render.js）
   shared/                5 模板共用的编辑区脚本与样式
-  skills/pointpdf/       技能定义 SKILL.md
+  skills/pp/             技能定义 SKILL.md（斜杠命令 /pp）
   scripts/               构建脚本 build-resume.mjs、本地服务 serve.mjs、示例数据
   templates/              打包用冻结副本（构建脚本读取，勿手工改）
   locale/                 多语言文案
@@ -132,16 +133,21 @@ node 02_源码/scripts/build-resume.mjs --data resume.json --template tpl13 --ou
 
 > 本地另有 `04_留档/`（历史版本快照，已 gitignore，不随仓库/打包发布），不进线上目录。
 
-### 保留在仓库根的必备包清单
+### 保留在仓库根的必备包锚点
+
+这些文件不是普通代码，DSH / npm / git 按固定位置查找，**不能挪进 `02_源码/`**，否则市场识别不到、技能加载失败或打包缺文件：
 
 ```
-README.md           项目说明（唯一留在根的文档）
-package.json        包身份、exports、files 清单（DSH/npm 锚点，不可挪）
-index.js            包入口（空导出占位）
-cordis.patch.yml    DSH 文件系统技能提供者配置（不可挪）
-LICENSE             许可证
-.gitattributes / .gitignore   git 元数据
+README.md           项目说明（纯文档，GitHub / 市场自动在根目录展示）
+package.json        包身份锚点：名字 / 版本 / 许可证 / exports / files 清单；npm 与 DSH 只在包根查找
+index.js            包入口（main 指向它，当前为空导出占位）
+cordis.patch.yml    DSH 技能注入配置；bundle patch 锚点，内部靠 package.json 反解安装根
+LICENSE             开源许可证，GitHub / 市场在根目录读取展示
+.gitignore          git 忽略规则（根目录生效）
+.gitattributes      git 换行 / 文本类型配置（根目录生效）
 ```
+
+> 能收拢进 `02_源码/` 的运行时代码、模板、样式、素材均已收拢；根目录剩余的全是平台约定的必需锚点。
 
 > 说明：`02_源码/` 下 `tpl*/shared` 是可编辑的原始工程；`templates/` 是随 bundle 发布的冻结副本，构建脚本只读取后者。两套内容当前逐文件一致。
 

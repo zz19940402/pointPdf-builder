@@ -7,9 +7,10 @@
  *   - 手机连同一 WiFi，用局域网地址打开即可填表、预览、导出。
  *
  * 用法：
- *   node 02_源码/scripts/serve.mjs                 # 默认端口 8088，监听 0.0.0.0
+ *   node 02_源码/scripts/serve.mjs                 # 默认端口 8088，监听 0.0.0.0，自动打开浏览器
  *   node 02_源码/scripts/serve.mjs --port 9000   # 指定端口
  *   node 02_源码/scripts/serve.mjs --host 127.0.0.1   # 只允许本机访问（手机打不开）
+ *   node 02_源码/scripts/serve.mjs --no-open    # 不自动打开浏览器（远程/容器场景用）
  *
  * 服务根目录为打包冻结副本 02_源码/templates/，与随 bundle 发布的内容一致。
  */
@@ -17,6 +18,7 @@ import http from 'node:http'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { exec } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -55,6 +57,7 @@ function arg(name, fallback) {
 
 const PORT = Number(arg('port', '8088'))
 const HOST = arg('host', '0.0.0.0')
+const NO_OPEN = process.argv.includes('--no-open')
 
 if (!fs.existsSync(ROOT)) {
   console.error(`ERROR: 服务根目录不存在：${ROOT}`)
@@ -70,6 +73,22 @@ function lanIPv4() {
     }
   }
   return null
+}
+
+// 调用系统默认浏览器打开 URL；子进程脱离本服务、失败不影响服务运行。
+function openBrowser(url) {
+  let command
+  if (process.platform === 'win32') command = `cmd /c start "" "${url}"`
+  else if (process.platform === 'darwin') command = `open "${url}"`
+  else command = `xdg-open "${url}"`
+  try {
+    const child = exec(command, { detached: true, stdio: 'ignore' })
+    child.on('error', () => {})
+    child.unref()
+    return true
+  } catch {
+    return false
+  }
 }
 
 function safeJoin(relPath) {
@@ -180,10 +199,18 @@ server.on('error', (err) => {
 
 server.listen(PORT, HOST, () => {
   const lan = lanIPv4()
+  const local = `http://127.0.0.1:${PORT}/`
   console.log('')
   console.log('  pointPdf-builder 本地服务已启动')
-  console.log(`  电脑访问：  http://127.0.0.1:${PORT}/`)
+  console.log(`  电脑访问：  ${local}`)
   if (lan) console.log(`  手机访问：  http://${lan}:${PORT}/   （手机需连同一 WiFi）`)
+  if (!NO_OPEN) {
+    if (openBrowser(local)) {
+      console.log('  已自动在默认浏览器打开电脑端页面；若没弹出，请手动点上面的「电脑访问」地址')
+    } else {
+      console.log('  未能自动打开浏览器，请手动点上面的「电脑访问」地址')
+    }
+  }
   console.log('  按 Ctrl + C 停止服务')
   console.log('')
 })

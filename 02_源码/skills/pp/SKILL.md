@@ -1,6 +1,9 @@
 ---
-name: pointpdf
-description: "Generate a print-ready HTML resume from a JSON data object using the bundled pointPdf-builder templates (tpl0 simple, tpl1 gray, tpl4 dark sidebar, tpl11 banner, tpl13 teal sidebar). Use when the user asks to build, generate, or export a resume/CV as HTML or PDF, or to fill in one of these resume templates."
+name: pp
+description: 填写个人信息生成 A4 中文简历，5 套模板可选，浏览器打印导出 PDF。用法：/pp 姓名+应聘岗位+模板偏好（tpl0/tpl1/tpl4/tpl11/tpl13，默认 tpl13）；也可直接用自然语言描述需求。
+whenToUse: 当用户要做简历、求职 CV、履历表，或导出简历 HTML / PDF、填写简历模板时使用。
+disable-model-invocation: false
+user-invocable: true
 metadata:
   version: "1.0.0"
   language: zh-CN
@@ -12,9 +15,10 @@ Turn a JSON resume object into a standalone, print-ready HTML file. The output e
 
 ## When to use
 
+- `/pp 李明，应聘前端工程师，用青绿侧栏模板`
+- `/pp 把这份信息生成简历 PDF`
+- `/pp 导出 tpl4 版本`
 - "帮我用青绿侧栏模板做一份简历"
-- "把这份信息生成简历 PDF"
-- "用 pointPdf-builder 导出 tpl4 版本"
 
 ## Data contract
 
@@ -50,7 +54,7 @@ Default to `tpl13` when the user does not choose.
 
 ## Build
 
-The skill bundle ships the templates and a Node build script. Resolve the bundled script path from this skill's **Base directory** (the skill tool result gives it, e.g. `<repo>/02_源码/skills/pointpdf`). The script lives two levels up in `scripts/`.
+The skill bundle ships the templates and a Node build script. Resolve the bundled script path from this skill's **Base directory** (the skill tool result gives it, e.g. `<repo>/02_源码/skills/pp`). The script lives two levels up in `scripts/`.
 
 ```powershell
 $script = Join-Path (Split-Path (Split-Path $skillDir -Parent) -Parent) 'scripts/build-resume.mjs'
@@ -66,11 +70,12 @@ The script uses the project's own renderers through a `vm` context, so the stati
 When the user would rather fill in a form in the browser than describe the resume in chat, start the bundled **zero-dependency** static server (no third-party install). Resolve the scripts dir the same way as the build script above, then run:
 
 ```powershell
-node $scriptDir/serve.mjs          # default port 8088, listens on 0.0.0.0
+node $scriptDir/serve.mjs          # default port 8088, listens on 0.0.0.0, auto-opens the browser
 node $scriptDir/serve.mjs --port 9000
+node $scriptDir/serve.mjs --no-open   # do not auto-open the browser (remote / container)
 ```
 
-The server prints two URLs: a `127.0.0.1` address for the computer and a LAN address for the phone. The phone joins the **same WiFi** and opens the LAN URL to edit, preview, and export. The page is responsive for desktop and mobile; print still outputs a clean A4 page. The served root is the frozen `templates/` snapshot.
+Once listening, the server automatically opens the computer's default browser to the local page. It also prints two URLs: a `127.0.0.1` address for the computer and a LAN address for the phone. The phone joins the **same WiFi** and opens the LAN URL to edit, preview, and export. If the server runs in a remote host or container where the host browser cannot be launched, no page pops up — give the user the printed local URL to open manually. The page is responsive for desktop and mobile; print still outputs a clean A4 page. The served root is the frozen `templates/` snapshot.
 
 ## Output
 
